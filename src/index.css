@@ -7,6 +7,39 @@
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
   }
+  /* Anchors land below the fixed header */
+  section[id] {
+    scroll-margin-top: 5rem;
+  }
+  ::selection {
+    background: #FFCE00;
+    color: #0a0a0a;
+  }
+  :focus-visible {
+    outline: 2px solid #FFCE00;
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  h1, h2, h3 {
+    text-wrap: balance;
+    letter-spacing: -0.015em;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  img, video {
+    max-width: 100%;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
   body {
     font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
     background-color: #0a0a0a;
@@ -42,6 +75,79 @@
   }
   .gold-line {
     background: linear-gradient(90deg, transparent, #FFCE00, transparent);
+  }
+  /* Card with a cursor-free gradient hairline + soft top glow on hover */
+  .card-lift {
+    position: relative;
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease, border-color 0.4s ease;
+  }
+  .card-lift::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(160deg, rgba(255, 206, 0, 0.55), rgba(255, 206, 0, 0) 40%, rgba(221, 0, 0, 0.35));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+  }
+  .card-lift::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(120% 70% at 50% 0%, rgba(255, 206, 0, 0.10), transparent 60%);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+  }
+  .card-lift:hover::before,
+  .card-lift:hover::after {
+    opacity: 1;
+  }
+  /* Soft ambient colour pools behind sections */
+  .ambient-gold {
+    background: radial-gradient(closest-side, rgba(255, 206, 0, 0.09), transparent);
+  }
+  .ambient-red {
+    background: radial-gradient(closest-side, rgba(221, 0, 0, 0.10), transparent);
+  }
+  /* Light sweep across primary buttons */
+  .btn-shine {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .btn-shine::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.35) 50%, transparent 70%);
+    transform: translateX(-120%);
+    transition: transform 0.7s ease;
+    z-index: -1;
+  }
+  .btn-shine:hover::after {
+    transform: translateX(120%);
+  }
+  .skip-link {
+    position: fixed;
+    left: 1rem;
+    top: -4rem;
+    z-index: 100;
+    background: #FFCE00;
+    color: #0a0a0a;
+    font-weight: 700;
+    padding: 0.6rem 1rem;
+    border-radius: 0.5rem;
+    transition: top 0.2s ease;
+  }
+  .skip-link:focus {
+    top: 1rem;
   }
   .flag-bar {
     background: linear-gradient(90deg, #0a0a0a 0%, #0a0a0a 33.33%, #DD0000 33.33%, #DD0000 66.66%, #FFCE00 66.66%, #FFCE00 100%);

@@ -28,6 +28,7 @@ export default function OnlineLearning() {
   return (
     <section id="learning" className="relative py-24 sm:py-32 bg-ink-800 overflow-hidden">
       <div className="absolute inset-0 bg-grid opacity-20" />
+      <div aria-hidden="true" className="ambient-red pointer-events-none absolute -bottom-48 -left-24 h-[420px] w-[620px]" />
 
       <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
         <div className="text-center max-w-2xl mx-auto mb-16">
@@ -55,7 +56,7 @@ export default function OnlineLearning() {
         <StaggerGroup className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {CARDS.map((card) => (
             <StaggerItem key={card.title} variants={fadeUp}>
-              <div className="group h-full rounded-2xl glass p-7 hover:border-german-gold/40 transition-all duration-400 hover:-translate-y-1.5">
+              <div className="card-lift group h-full rounded-2xl glass p-7 hover:-translate-y-1.5">
                 <div className="w-12 h-12 rounded-xl bg-german-gold/10 border border-german-gold/20 flex items-center justify-center mb-5 group-hover:bg-german-gold/20 transition-colors">
                   <card.icon size={22} className="text-german-gold" strokeWidth={2} />
                 </div>

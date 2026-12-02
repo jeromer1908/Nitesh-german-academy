@@ -5,6 +5,9 @@ import { Reveal, StaggerGroup, StaggerItem, fadeUp } from '@/components/anim';
 import t1Video from '@/assets/testimonial1.mp4';
 import t2Video from '@/assets/testimonial2.mp4';
 import t3Video from '@/assets/testimonial3.mp4';
+import cover1 from '@/assets/cover1.jpeg';
+import cover2 from '@/assets/cover2.jpeg';
+import cover3 from '@/assets/cover3.jpeg';
 
 type Testimonial = {
   name: string;
@@ -23,11 +26,9 @@ const TESTIMONIALS: Testimonial[] = [
     role: 'Student',
     quote:
       'Nitesh sir made German so approachable. I started with zero knowledge and within months I could hold basic conversations. The online classes were interactive and never felt distant.',
-    videoUrl: t1Video,
-    poster:
-      'https://images.pexels.com/photos/3807770/pexels-photo-3807770.jpeg?auto=compress&cs=tinysrgb&w=800',
-    posterAlt:
-      'Portrait of a happy woman with glasses, German language student testimonial',
+    videoUrl: t2Video,
+    poster: cover1,
+    posterAlt: 'Shanwa Salam - German language student testimonial',
   },
   {
     name: 'Devanjali Singh',
@@ -35,11 +36,9 @@ const TESTIMONIALS: Testimonial[] = [
     role: 'Exam Aspirant',
     quote:
       'The structured approach from A1 to B1 gave me real confidence. The speaking practice sessions were the most helpful — I can now communicate comfortably in German at my workplace.',
-    videoUrl: t2Video,
-    poster:
-      'https://images.pexels.com/photos/9301461/pexels-photo-9301461.jpeg?auto=compress&cs=tinysrgb&w=800',
-    posterAlt:
-      'Portrait of a cheerful young man, German language student testimonial',
+    videoUrl: t3Video,
+    poster: cover2,
+    posterAlt: 'Devanjali Singh - German language student testimonial',
   },
   {
     name: 'Sanket Kumar Pandey',
@@ -47,11 +46,9 @@ const TESTIMONIALS: Testimonial[] = [
     role: 'Exam Aspirant',
     quote:
       'I was nervous about learning a new language online, but the classes were so well organised. Grammar was explained simply, and the pronunciation practice made a huge difference.',
-    videoUrl: t3Video,
-    poster:
-      'https://images.pexels.com/photos/11563145/pexels-photo-11563145.jpeg?auto=compress&cs=tinysrgb&w=800',
-    posterAlt:
-      'Portrait of a smiling professional woman, German language student testimonial',
+    videoUrl: t1Video,
+    poster: cover3,
+    posterAlt: 'Sanket Kumar Pandey - German language student testimonial',
   },
 ];
 
@@ -67,12 +64,12 @@ function VideoCard({
   return (
     <StaggerItem variants={fadeUp}>
       <div className="group relative rounded-2xl overflow-hidden bg-ink-700/50 border border-cream/8 hover:border-german-gold/30 transition-all duration-400 hover:-translate-y-1.5">
-        {/* Video poster */}
+        {/* Video cover */}
         <div className="relative aspect-[9/16] overflow-hidden cursor-pointer" onClick={onPlay}>
-          <video
-            src={testimonial.videoUrl}
+          <img
+            src={testimonial.poster}
+            alt={testimonial.posterAlt}
             className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-            preload="metadata"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-ink-900/90 via-ink-900/30 to-transparent" />
 
@@ -90,8 +87,6 @@ function VideoCard({
               />
             </motion.div>
           </div>
-
-
         </div>
       </div>
     </StaggerItem>
@@ -182,6 +177,7 @@ export default function Testimonials() {
                 <video
                   ref={videoRef}
                   src={activeVideo.videoUrl}
+                  poster={activeVideo.poster}
                   controls
                   autoPlay
                   playsInline

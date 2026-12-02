@@ -2,37 +2,8 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Plus } from 'lucide-react';
 import { Reveal } from '@/components/anim';
+import { FAQS } from '@/lib/content';
 
-const FAQS = [
-  {
-    q: 'Are the German classes completely online?',
-    a: 'Yes. All German language classes are conducted 100% online. You can join from anywhere with an internet connection — no classroom commute required.',
-  },
-  {
-    q: 'Can I learn German online from A1 level?',
-    a: 'Absolutely. The A1 course is designed for complete beginners with no previous German knowledge. You will start with essential vocabulary, basic grammar, and simple conversations.',
-  },
-  {
-    q: 'Do online classes include speaking practice?',
-    a: 'Yes. Speaking practice is a core part of every level. You will build confidence through guided conversations and practical German exercises during live online sessions.',
-  },
-  {
-    q: 'Which German levels are available?',
-    a: 'Training is available from A1 (Beginner) through A2 (Elementary), B1 (Intermediate), and B2 (Upper Intermediate). Each level follows a structured learning path.',
-  },
-  {
-    q: 'Do you provide German exam preparation?',
-    a: 'Yes. Exam-oriented preparation is included, with a focus on Goethe and TELC-style tasks covering speaking, listening, reading, writing, grammar, and vocabulary.',
-  },
-  {
-    q: 'How do I choose the right German course?',
-    a: 'If you are new to German, start with A1. If you already have some knowledge, message on WhatsApp to discuss your current level and goals — the right course will be recommended for you.',
-  },
-  {
-    q: 'How can I enquire about the next batch?',
-    a: 'Simply message on WhatsApp at 9211038916. You will receive details about upcoming batches, course fees, and schedules directly.',
-  },
-];
 
 export default function FAQ() {
   const [open, setOpen] = useState<number | null>(0);
@@ -75,6 +46,8 @@ export default function FAQ() {
                     onClick={() => setOpen(isOpen ? null : i)}
                     className="w-full flex items-center justify-between gap-4 p-5 sm:p-6 text-left"
                     aria-expanded={isOpen}
+                    aria-controls={`faq-panel-${i}`}
+                    id={`faq-btn-${i}`}
                   >
                     <span className={`text-base font-bold transition-colors ${isOpen ? 'text-german-gold' : 'text-cream'}`}>
                       {item.q}
@@ -97,6 +70,9 @@ export default function FAQ() {
                         exit={{ height: 0, opacity: 0 }}
                         transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                         className="overflow-hidden"
+                        id={`faq-panel-${i}`}
+                        role="region"
+                        aria-labelledby={`faq-btn-${i}`}
                       >
                         <p className="px-5 sm:px-6 pb-5 sm:pb-6 text-sm text-cream/65 leading-relaxed">
                           {item.a}

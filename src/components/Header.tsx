@@ -1,12 +1,26 @@
 import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, MessageCircle } from 'lucide-react';
+import logoImg from '@/assets/Logo.png';
 import { NAV_ITEMS } from '@/lib/nav';
 import { whatsappLink, DEFAULT_WHATSAPP_MESSAGE } from '@/lib/whatsapp';
 
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [activeId, setActiveId] = useState('home');
+
+  // Highlight the nav item for the section currently in view
+  useEffect(() => {
+    const ids = NAV_ITEMS.map((i) => i.href.slice(1));
+    const els = ids.map((id) => document.getElementById(id)).filter((e): e is HTMLElement => !!e);
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => e.isIntersecting && setActiveId(e.target.id)),
+      { rootMargin: '-40% 0px -55% 0px' }
+    );
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -38,13 +52,14 @@ export default function Header() {
       >
         <div className="mx-auto max-w-7xl px-5 sm:px-8 flex items-center justify-between">
           {/* Logo */}
-          <a href="#home" className="group flex flex-col leading-none">
-            <span className="text-lg sm:text-xl font-extrabold tracking-tight text-cream">
-              NITESH <span className="text-german-gold">SAXENA</span>
-            </span>
-            <span className="mt-0.5 text-[10px] font-semibold tracking-[0.2em] text-cream/50 uppercase">
-              German Language Trainer
-            </span>
+          <a href="#home" className="flex items-center py-0.5">
+            <img
+              src={logoImg}
+              alt="Nitesh Saxena - German Language Trainer"
+              className={`w-auto object-contain transition-all duration-300 ${
+                scrolled ? 'h-12 sm:h-16 lg:h-20' : 'h-14 sm:h-20 lg:h-24'
+              }`}
+            />
           </a>
 
           {/* Desktop nav */}
@@ -53,7 +68,10 @@ export default function Header() {
               <a
                 key={item.href}
                 href={item.href}
-                className="relative text-sm font-medium text-cream/75 hover:text-german-gold transition-colors duration-300 after:content-[''] after:absolute after:-bottom-1 after:left-0 after:h-px after:w-0 after:bg-german-gold after:transition-all after:duration-300 hover:after:w-full"
+                aria-current={activeId === item.href.slice(1) ? 'true' : undefined}
+                className={`relative text-sm font-medium hover:text-german-gold transition-colors duration-300 after:content-[''] after:absolute after:-bottom-1 after:left-0 after:h-px after:bg-german-gold after:transition-all after:duration-300 hover:after:w-full ${
+                  activeId === item.href.slice(1) ? 'text-german-gold after:w-full' : 'text-cream/75 after:w-0'
+                }`}
               >
                 {item.label}
               </a>
@@ -66,7 +84,7 @@ export default function Header() {
               href={whatsappLink(DEFAULT_WHATSAPP_MESSAGE)}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden sm:inline-flex items-center gap-2 rounded-lg bg-german-red px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-german-red/20 hover:bg-german-red/90 hover:shadow-german-red/40 transition-all duration-300 hover:scale-[1.03]"
+              className="btn-shine hidden sm:inline-flex items-center gap-2 rounded-lg bg-german-red px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-german-red/20 hover:bg-german-red/90 hover:shadow-german-red/40 transition-all duration-300 hover:scale-[1.03]"
             >
               <MessageCircle size={16} strokeWidth={2.5} />
               Start Learning
@@ -74,6 +92,7 @@ export default function Header() {
             <button
               onClick={() => setMenuOpen(true)}
               aria-label="Open menu"
+              aria-expanded={menuOpen}
               className="lg:hidden flex items-center justify-center w-10 h-10 rounded-lg border border-german-gold/20 text-cream hover:border-german-gold/50 transition-colors"
             >
               <Menu size={22} />
@@ -104,9 +123,11 @@ export default function Header() {
               className="absolute right-0 top-0 bottom-0 w-[80%] max-w-sm bg-ink-800 border-l border-german-gold/15 flex flex-col"
             >
               <div className="flex items-center justify-between p-6 border-b border-cream/10">
-                <span className="font-extrabold text-cream">
-                  NITESH <span className="text-german-gold">SAXENA</span>
-                </span>
+                <img
+                  src={logoImg}
+                  alt="Nitesh Saxena - German Language Trainer"
+                  className="h-12 sm:h-16 w-auto object-contain"
+                />
                 <button
                   onClick={closeMenu}
                   aria-label="Close menu"

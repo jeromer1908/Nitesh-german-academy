@@ -1,4 +1,5 @@
 import { MessageCircle } from 'lucide-react';
+import logoImg from '@/assets/Logo.png';
 import { NAV_ITEMS } from '@/lib/nav';
 import { whatsappLink, DEFAULT_WHATSAPP_MESSAGE, WHATSAPP_NUMBER } from '@/lib/whatsapp';
 
@@ -12,14 +13,11 @@ export default function Footer() {
         <div className="grid md:grid-cols-3 gap-12">
           {/* Brand */}
           <div>
-            <div className="flex flex-col leading-none mb-4">
-              <span className="text-xl font-extrabold tracking-tight text-cream">
-                NITESH <span className="text-german-gold">SAXENA</span>
-              </span>
-              <span className="mt-1 text-[10px] font-semibold tracking-[0.2em] text-cream/50 uppercase">
-                German Language Trainer
-              </span>
-            </div>
+            <img
+              src={logoImg}
+              alt="Nitesh Saxena - German Language Trainer"
+              className="h-16 sm:h-20 w-auto object-contain mb-4"
+            />
             <p className="text-sm text-cream/55 leading-relaxed max-w-sm">
               Online German language training from A1 to B2, focused on practical communication, speaking confidence, and exam preparation.
             </p>

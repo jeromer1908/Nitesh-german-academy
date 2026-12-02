@@ -16,8 +16,9 @@ import FloatingWhatsApp from '@/components/FloatingWhatsApp';
 function App() {
   return (
     <div className="min-h-screen bg-ink-900 text-cream">
+      <a href="#main" className="skip-link">Skip to content</a>
       <Header />
-      <main>
+      <main id="main">
         <Hero />
         <About />
         <OnlineLearning />

@@ -118,6 +118,10 @@ export default function Hero() {
             className="absolute inset-0 h-full w-full object-cover will-change-transform"
             style={{ scale: 1 }}
             loading={i === 0 ? 'eager' : 'lazy'}
+            {...(i === 0 ? ({ fetchpriority: 'high' } as Record<string, string>) : {})}
+            decoding={i === 0 ? 'sync' : 'async'}
+            width={1920}
+            height={1280}
           />
         </div>
       ))}
@@ -126,6 +130,9 @@ export default function Hero() {
       <div className="absolute inset-0 bg-gradient-to-b from-ink-900/80 via-ink-900/60 to-ink-900/95 z-20" />
       <div className="absolute inset-0 bg-gradient-to-r from-ink-900/85 via-ink-900/40 to-transparent z-20" />
       <div className="absolute inset-0 bg-grid opacity-40 z-20" />
+
+      {/* Bottom fade into next section */}
+      <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-ink-900 to-transparent z-30 pointer-events-none" />
 
       {/* German flag accent bar (top) */}
       <div className="absolute top-0 left-0 right-0 h-1 flag-bar z-30" />
@@ -156,13 +163,13 @@ export default function Hero() {
                   </span>
                 </div>
 
-                {/* H1 — only slide 0 has h1 tag for SEO single-H1 rule */}
+                {/* Exactly one heading is mounted at a time, so the page always has a single H1 */}
                 {active === 0 ? (
                   <h1 className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-extrabold leading-[1.08] text-cream">
                     Learn German <span className="text-gradient-gold">Online</span> With Confidence
                   </h1>
                 ) : (
-                  <h2 className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-extrabold leading-[1.08] text-cream">
+                  <h1 className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-extrabold leading-[1.08] text-cream">
                     {slide.h1.includes('First') ? (
                       <>
                         From Your First <span className="text-gradient-gold">German Word</span> to Confident Conversation
@@ -172,7 +179,7 @@ export default function Hero() {
                         Learn German for <span className="text-gradient-gold">Study, Work</span> & Career
                       </>
                     )}
-                  </h2>
+                  </h1>
                 )}
 
                 <p className="mt-6 text-base sm:text-lg text-cream/75 max-w-2xl leading-relaxed">
@@ -183,7 +190,7 @@ export default function Hero() {
                 <div className="mt-8 flex flex-col sm:flex-row gap-4">
                   <button
                     onClick={() => setIsFormOpen(true)}
-                    className="group inline-flex items-center justify-center gap-2 rounded-xl bg-german-gold px-7 py-4 text-sm font-bold text-ink-900 shadow-xl shadow-german-gold/20 hover:shadow-german-gold/40 transition-all duration-300 hover:scale-[1.03]"
+                    className="btn-shine group inline-flex items-center justify-center gap-2 rounded-xl bg-german-gold px-7 py-4 text-sm font-bold text-ink-900 shadow-xl shadow-german-gold/20 hover:shadow-german-gold/40 transition-all duration-300 hover:scale-[1.03]"
                   >
                     {slide.ctaLabel}
                     <ArrowRight size={18} strokeWidth={2.5} className="group-hover:translate-x-1 transition-transform" />

@@ -14,6 +14,7 @@ export default function WhatYouLearn() {
   return (
     <section className="relative py-24 sm:py-32 bg-ink-800 overflow-hidden">
       <div className="absolute inset-0 bg-grid opacity-20" />
+      <div aria-hidden="true" className="ambient-gold pointer-events-none absolute -top-40 -right-24 h-[420px] w-[620px]" />
 
       <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
         <div className="text-center max-w-2xl mx-auto mb-16">
@@ -41,7 +42,7 @@ export default function WhatYouLearn() {
         <StaggerGroup className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {SKILLS.map((skill) => (
             <StaggerItem key={skill.title} variants={fadeUp}>
-              <div className="group h-full rounded-2xl bg-ink-700/50 border border-cream/8 p-7 hover:border-german-gold/30 transition-all duration-400">
+              <div className="card-lift group h-full rounded-2xl bg-ink-700/50 border border-cream/10 p-7 hover:-translate-y-1">
                 <div className="flex items-start gap-4">
                   <div className="shrink-0 w-11 h-11 rounded-lg bg-german-gold/10 border border-german-gold/20 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
                     <skill.icon size={20} className="text-german-gold" strokeWidth={2} />

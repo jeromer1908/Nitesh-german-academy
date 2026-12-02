@@ -1,3 +1,5 @@
+import ceoImage from '@/assets/ceo.jpeg';
+
 export const HERO_IMAGES = [
   'https://images.pexels.com/photos/19340933/pexels-photo-19340933.jpeg?auto=compress&cs=tinysrgb&w=1920',
   'https://images.pexels.com/photos/6550408/pexels-photo-6550408.jpeg?auto=compress&cs=tinysrgb&w=1920',
@@ -54,8 +56,7 @@ export const HERO_SLIDES: HeroSlide[] = [
   },
 ];
 
-export const ABOUT_IMAGE =
-  'https://images.pexels.com/photos/8617725/pexels-photo-8617725.jpeg?auto=compress&cs=tinysrgb&w=800';
+export const ABOUT_IMAGE = ceoImage;
 export const ABOUT_IMAGE_ALT =
   'Professional German language trainer portrait in a teaching environment';
 
@@ -123,5 +124,36 @@ export const COURSES: Course[] = [
     ctaLabel: 'Enquire About B2',
     ctaMessage:
       'Hello Nitesh, I am interested in the German B2 course. Please share the course and batch details.',
+  },
+];
+
+export const FAQS = [
+  {
+    q: 'Are the German classes completely online?',
+    a: 'Yes. All German language classes are conducted 100% online. You can join from anywhere with an internet connection — no classroom commute required.',
+  },
+  {
+    q: 'Can I learn German online from A1 level?',
+    a: 'Absolutely. The A1 course is designed for complete beginners with no previous German knowledge. You will start with essential vocabulary, basic grammar, and simple conversations.',
+  },
+  {
+    q: 'Do online classes include speaking practice?',
+    a: 'Yes. Speaking practice is a core part of every level. You will build confidence through guided conversations and practical German exercises during live online sessions.',
+  },
+  {
+    q: 'Which German levels are available?',
+    a: 'Training is available from A1 (Beginner) through A2 (Elementary), B1 (Intermediate), and B2 (Upper Intermediate). Each level follows a structured learning path.',
+  },
+  {
+    q: 'Do you provide German exam preparation?',
+    a: 'Yes. Exam-oriented preparation is included, with a focus on Goethe and TELC-style tasks covering speaking, listening, reading, writing, grammar, and vocabulary.',
+  },
+  {
+    q: 'How do I choose the right German course?',
+    a: 'If you are new to German, start with A1. If you already have some knowledge, message on WhatsApp to discuss your current level and goals — the right course will be recommended for you.',
+  },
+  {
+    q: 'How can I enquire about the next batch?',
+    a: 'Simply message on WhatsApp at 9211038916. You will receive details about upcoming batches, course fees, and schedules directly.',
   },
 ];

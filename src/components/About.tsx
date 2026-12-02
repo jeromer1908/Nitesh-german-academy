@@ -20,23 +20,13 @@ export default function About() {
                 <img
                   src={ABOUT_IMAGE}
                   alt={ABOUT_IMAGE_ALT}
-                  className="w-full h-[460px] sm:h-[560px] object-cover"
+                  className="w-full h-[460px] sm:h-[560px] object-cover object-[center_20%]"
                   loading="lazy"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-ink-900/70 via-transparent to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-ink-900/70 via-transparent to-transparent pointer-events-none" />
               </div>
 
-              {/* Floating badge */}
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.4, duration: 0.5 }}
-                className="absolute -bottom-6 left-6 sm:left-10 glass rounded-xl px-5 py-4"
-              >
-                <div className="text-3xl font-extrabold text-german-gold">A1—B2</div>
-                <div className="text-xs font-medium text-cream/60 uppercase tracking-wider">All Levels</div>
-              </motion.div>
+
             </div>
           </Reveal>
 

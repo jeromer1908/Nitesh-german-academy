@@ -42,6 +42,7 @@ export default function Courses() {
   return (
     <section id="courses" className="relative py-24 sm:py-32 bg-ink-900 overflow-hidden">
       <div className="absolute top-0 left-0 right-0 h-px gold-line opacity-30" />
+      <div aria-hidden="true" className="ambient-gold pointer-events-none absolute -top-40 left-1/2 h-[480px] w-[900px] -translate-x-1/2" />
 
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="text-center max-w-2xl mx-auto mb-16">
@@ -71,7 +72,12 @@ export default function Courses() {
             const s = ACCENT_STYLES[course.accent];
             return (
               <StaggerItem key={course.level} variants={fadeUp}>
-                <div className={`group relative h-full rounded-2xl border ${s.border} bg-ink-800/60 p-7 transition-all duration-400 hover:-translate-y-2 hover:shadow-2xl ${s.ring} ${s.glow}`}>
+                <div className={`card-lift group relative h-full overflow-hidden rounded-2xl border ${s.border} bg-gradient-to-b from-ink-700/70 to-ink-800/60 p-7 hover:-translate-y-2 hover:shadow-2xl ${s.ring} ${s.glow}`}>
+                  {/* Oversized level watermark */}
+                  <span aria-hidden="true" className="pointer-events-none absolute -bottom-6 -right-2 select-none text-[8rem] font-extrabold leading-none text-cream/[0.03] transition-colors duration-500 group-hover:text-german-gold/[0.07]">
+                    {course.level}
+                  </span>
+
                   {/* Level badge */}
                   <div className="flex items-center justify-between mb-6">
                     <span className={`text-xs font-bold tracking-[0.15em] uppercase px-3 py-1.5 rounded-md ${s.chip}`}>
@@ -100,7 +106,7 @@ export default function Courses() {
                     href={whatsappLink(course.ctaMessage)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group/btn inline-flex items-center justify-center gap-2 w-full rounded-lg border border-cream/20 px-4 py-3 text-sm font-bold text-cream hover:bg-cream hover:text-ink-900 transition-all duration-300"
+                    className="group/btn relative inline-flex items-center justify-center gap-2 w-full rounded-lg border border-cream/20 px-4 py-3 text-sm font-bold text-cream hover:border-german-gold hover:bg-german-gold hover:text-ink-900 transition-all duration-300"
                   >
                     {course.ctaLabel}
                     <ArrowRight size={15} strokeWidth={2.5} className="group-hover/btn:translate-x-0.5 transition-transform" />
@@ -117,9 +123,6 @@ export default function Courses() {
             <div className="flex items-center gap-2">
               <Check size={16} className="text-german-gold" />
               All courses include live online sessions, speaking practice, and exam-oriented preparation.
-            </div>
-            <div className="font-medium text-cream/70 bg-cream/5 px-4 py-1.5 rounded-full border border-cream/10">
-              ( 1.5 hour class 6 day in week )
             </div>
           </div>
         </Reveal>
