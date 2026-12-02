@@ -1,6 +1,6 @@
 import { COURSES, FAQS } from '@/lib/content';
 
-export const SITE_URL = 'https://niteshsaxena-german.com';
+export const SITE_URL = 'https://germanmanchen.in';
 export const SITE_NAME = 'Nitesh Saxena — German Language Trainer';
 export const PHONE = '+91-9211038916';
 

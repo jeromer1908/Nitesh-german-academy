@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://niteshsaxena-german.com/sitemap.xml
+Sitemap: https://germanmanchen.in/sitemap.xml
